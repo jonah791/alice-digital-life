@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-12-17T00:00:00Z",
-  "revision": "2026-12-17.2",
+  "revision": "2026-12-17.3",
   "items": [
     {
       "identifier": "dsh-agent-ask-timeout",
@@ -583,7 +583,7 @@
       "identifier": "dsh-agent-telegram",
       "name": "dsh-agent-telegram",
       "summary": "Telegram 一体化插件：inbound（长轮询收消息+文件落盘注入主会话+回复回传）+ outbound（telegram_send/status/send_file 可靠推送+outbox 防丢失）合并单插件",
-      "description": "Telegram 一体化插件：inbound（长轮询收消息+文件落盘注入主会话+回复回传）+ outbound（telegram_send/status/send_file 可靠推送+outbox 防丢失）合并单插件（通信层 · v0.3.3）",
+      "description": "Telegram 一体化插件：inbound（长轮询收消息+文件落盘注入主会话+回复回传）+ outbound（telegram_send/status/send_file 可靠推送+outbox 防丢失）合并单插件（通信层 · v0.3.5）",
       "categories": [
         "comm",
         "dsh-plugin"
