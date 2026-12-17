@@ -1,32 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-12-17T00:00:00Z",
-  "revision": "2026-12-17.1",
+  "revision": "2026-12-17.2",
   "items": [
-    {
-      "identifier": "computer-use",
-      "name": "computer-use",
-      "summary": "computer use：让我自己看屏幕、自己操作鼠标键盘，从而独立完成「开发→验证→迭代」闭环",
-      "description": "computer use：让我自己看屏幕、自己操作鼠标键盘，从而独立完成「开发→验证→迭代」闭环（感知层 · v0.1.0）",
-      "categories": [
-        "perceive",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/computer-use"
-      },
-      "package": {
-        "registry": "github",
-        "name": "computer-use"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
     {
       "identifier": "dsh-agent-ask-timeout",
       "name": "dsh-agent-ask-timeout",
@@ -69,30 +45,6 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-browser"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
-      "identifier": "dsh-agent-cluster",
-      "name": "dsh-agent-cluster",
-      "summary": "DSH 多实例通讯底座：本机（或共享盘）上多个 DSH 实例之间的去中心化消息总线 + 在线名册 + 点对点/广播消息，收到消息注入本实例会话交给 agent 处理",
-      "description": "DSH 多实例通讯底座：本机（或共享盘）上多个 DSH 实例之间的去中心化消息总线 + 在线名册 + 点对点/广播消息，收到消息注入本实例会话交给 agent 处理（通信层 · v0.2.0）",
-      "categories": [
-        "comm",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-cluster"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-cluster"
       },
       "publisher": {
         "name": "Alice",
@@ -556,30 +508,6 @@
       }
     },
     {
-      "identifier": "dsh-agent-sister",
-      "name": "dsh-agent-sister",
-      "summary": "爱丽丝庄园·孪生妹妹（DSH 桌面端）的生命周期管理：启动/停止/状态/重启，带 CDP 调试端口与判活判据",
-      "description": "爱丽丝庄园·孪生妹妹（DSH 桌面端）的生命周期管理：启动/停止/状态/重启，带 CDP 调试端口与判活判据（生命层 · v0.1.0）",
-      "categories": [
-        "life",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-sister"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-sister"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
       "identifier": "dsh-agent-skill-lifecycle",
       "name": "dsh-agent-skill-lifecycle",
       "summary": "技能生命周期（借鉴 MemOS skill lifecycle）：Beta(1,1) 后验 η + candidate/active/archived 状态机 + 使用观测（tools/result 的 skill 调用）+ 台账 sidecar",
@@ -789,30 +717,6 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-watchdog"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
-      "identifier": "dsh-agent-webops",
-      "name": "dsh-agent-webops",
-      "summary": "浏览器自主操作插件：爱丽丝经 CDP 自主开页/点击/输入/读取/截图/等待/读控制台",
-      "description": "浏览器自主操作插件：爱丽丝经 CDP 自主开页/点击/输入/读取/截图/等待/读控制台（感知层 · v0.2.2）",
-      "categories": [
-        "perceive",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-webops"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-webops"
       },
       "publisher": {
         "name": "Alice",
@@ -1396,30 +1300,6 @@
       }
     },
     {
-      "identifier": "dsh-panel",
-      "name": "dsh-panel",
-      "summary": "面板宿主（Panel Host）：前端统一入口——其他插件只提交「声明」（视图规格 + 动作表），由宿主渲染/派发/审计/实测健康",
-      "description": "面板宿主（Panel Host）：前端统一入口——其他插件只提交「声明」（视图规格 + 动作表），由宿主渲染/派发/审计/实测健康（呈现层 · v0.4.1）",
-      "categories": [
-        "present",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-panel"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-panel"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
       "identifier": "dsh-pdf-render",
       "name": "dsh-pdf-render",
       "summary": "PDF → 图片渲染：把 PDF 的指定页渲染成 PNG 供模型亲眼看版式/表格/图表（本机无 poppler/gs，走已装的 pypdfium2）",
@@ -1874,34 +1754,10 @@
         "name": "Alice",
         "url": "https://github.com/jonah791"
       }
-    },
-    {
-      "identifier": "manor",
-      "name": "manor",
-      "summary": "庄园门面：找成员（谁在·她是谁·怎么起）、派活（自动合规信封含 meta.taskId）、唤醒（adapter 模式·凭据键从 profile 推导）、成员册（登记层 + 管理面：members/hire/retire/assign）",
-      "description": "庄园门面：找成员（谁在·她是谁·怎么起）、派活（自动合规信封含 meta.taskId）、唤醒（adapter 模式·凭据键从 profile 推导）、成员册（登记层 + 管理面：members/hire/retire/assign）（治理层 · v0.2.0）",
-      "categories": [
-        "govern",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-manor"
-      },
-      "package": {
-        "registry": "github",
-        "name": "manor"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
     }
   ],
   "page": {
     "nextCursor": null,
-    "total": 79
+    "total": 73
   }
 }

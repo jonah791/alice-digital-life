@@ -73,6 +73,7 @@ def scan_plugins() -> dict[str, dict]:
 def render(layers: dict, plugins: dict[str, dict]) -> str:
     assign: dict[str, str] = layers['assign']
     exclude: dict[str, str] = layers.get('exclude', {})
+    retired: dict[str, str] = layers.get('_retired', {})
     repo_names: dict[str, str] = layers.get('_repoNames', {})
     lines: list[str] = []
 
@@ -81,7 +82,7 @@ def render(layers: dict, plugins: dict[str, dict]) -> str:
     # 会被误报成「清单里有但磁盘无」。⇒ 两类分开算，各问各的问题：
     #   missing = 磁盘有，但**既未归类、也未说明排除**（真·未归类，需处理）
     #   ghost   = **assign 里**有，但磁盘无（真·幽灵，需清理）
-    missing = [p for p in plugins if p not in assign and p not in exclude]
+    missing = [p for p in plugins if p not in assign and p not in exclude and p not in retired]
     ghost = [p for p in assign if p not in plugins]
     if missing or ghost:
         lines.append(f'> ⚠ 目录与磁盘不一致：未归类 {len(missing)} 个 {missing or ""}'
@@ -123,7 +124,7 @@ def render(layers: dict, plugins: dict[str, dict]) -> str:
     return '\n'.join(lines)
 
 
-def render_market(layers: dict, plugins: dict[str, dict]) -> str:
+def render_market(layers: dict, plugins: dict[str, dict], revision: str | None = None) -> str:
     """生成 DSH Community Market 目录载荷（catalog/v1/plugins.json）。
 
     与 README 目录块**同一真源**（hub-layers.json + 各插件 package.json）——两处各维护必然漂移：
@@ -152,10 +153,12 @@ def render_market(layers: dict, plugins: dict[str, dict]) -> str:
             'publisher': {'name': 'Alice', 'url': 'https://github.com/jonah791'},
         })
     today = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    if revision is None:
+        revision = f'{today}.1'
     payload = {
         'schemaVersion': '1.0.0',
         'generatedAt': f'{today}T00:00:00Z',
-        'revision': f'{today}.1',
+        'revision': revision,
         'items': items,
         'page': {'nextCursor': None, 'total': len(items)},
     }
@@ -167,6 +170,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--readme', default=None, help='中心仓 README 路径（--write/--check 用）')
     ap.add_argument('--market', default=None, help='市场目录 JSON 输出路径（可选）')
+    ap.add_argument('--revision', default=None, help='市场目录 revision 覆盖（缺省 <UTC 日期>.1；同日重发用 .2/.3…）')
     ap.add_argument('--plugins-root', default=None, help='插件根目录（缺省 <脚本上级>/self-plugins）')
     ap.add_argument('--layers', default=None, help='层次归属 JSON（缺省与脚本同目录的 hub-layers.json / layers.json）')
     ap.add_argument('--write', action='store_true')
@@ -183,7 +187,7 @@ def main() -> int:
 
     if args.market:
         with open(args.market, 'w', encoding='utf-8', newline='\n') as fh:
-            fh.write(render_market(layers, plugins))
+            fh.write(render_market(layers, plugins, args.revision))
         print(f'已写入市场目录 {args.market}')
         if not (args.write or args.check):
             return 0

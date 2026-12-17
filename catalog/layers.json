@@ -1,23 +1,20 @@
 {
   "_comment": "生态中心仓目录的「编辑部分」：插件 → 层次归属。机械部分（名称/一句话定位/计数）由 catalog/gen-catalog.py 从各插件 package.json 生成，不在此维护。⚠ key 用插件**目录名**（个别插件目录名 ≠ 包名，如 manor 的包名是 dsh-manor）。",
-  "_repoNames": {
-    "manor": "dsh-manor"
-  },
+  "_repoNames": {},
   "_layers": [
     { "id": "life",     "name": "生命层", "duty": "存在方式：存在状态机 / 睡眠 / 自我激活 / 时间线 / 时间坐标 / 重建包" },
     { "id": "cognition","name": "认知层", "duty": "记忆、技能、进化、自我检验、证据与测量——自我更新的核心" },
-    { "id": "perceive", "name": "感知层", "duty": "环境感知：浏览器控制台 / 网页内容 / 视觉 / 屏幕 / 文档" },
+    { "id": "perceive", "name": "感知层", "duty": "环境感知：浏览器控制台 / 视觉 / 文档" },
     { "id": "act",      "name": "行动层", "duty": "任务执行与专业工具" },
-    { "id": "comm",     "name": "通信层", "duty": "人机交互与实例互通：远程连接 / 告警出口 / 多实例总线" },
+    { "id": "comm",     "name": "通信层", "duty": "人机交互与事件通信：远程连接 / 告警出口 / 事件触发 / 语音" },
     { "id": "govern",   "name": "治理层", "duty": "运行保障：守护 / 哨兵 / 预检 / 插件管理 / 上下文治理 / LLM 运维 / 会话与目标生命周期" },
-    { "id": "present",  "name": "呈现层", "duty": "自我表达：养成档案 / 独立面板 / 插件生成" },
+    { "id": "present",  "name": "呈现层", "duty": "自我表达：养成档案 / 插件生成" },
     { "id": "security", "name": "安全层", "duty": "授权测试与防御：交战闭环 / 本机态势 / 注入防御 / 身份闭环（仅限授权场景）" }
   ],
   "assign": {
     "dsh-life-core": "life",
     "dsh-temporal-self": "life",
     "dsh-time-awareness": "life",
-    "dsh-agent-sister": "life",
     "dsh-agent-reconstruction": "life",
 
     "dsh-agent-memory": "cognition",
@@ -38,9 +35,7 @@
     "dsh-skill-router": "cognition",
 
     "dsh-agent-browser": "perceive",
-    "dsh-agent-webops": "perceive",
     "dsh-agent-vision": "perceive",
-    "computer-use": "perceive",
     "dsh-cloak-browser": "perceive",
     "dsh-pdf-render": "perceive",
 
@@ -60,7 +55,6 @@
     "dsh-opportunity-pipeline": "act",
 
     "dsh-agent-telegram": "comm",
-    "dsh-agent-cluster": "comm",
     "dsh-agent-notify": "comm",
     "dsh-agent-trigger": "comm",
     "dsh-agent-voice": "comm",
@@ -87,10 +81,8 @@
     "dsh-project-orientation": "govern",
     "dsh-task-journal": "govern",
     "dsh-agent-watchdog": "govern",
-    "manor": "govern",
 
     "dsh-growth-profile": "present",
-    "dsh-panel": "present",
     "dsh-plugin-forge": "present",
 
     "dsh-engagement": "security",
@@ -116,7 +108,17 @@
     "dsh-blue-team": "已融合进 dsh-engagement（本机态势部分由 dsh-host-posture 承接）",
     "dsh-exploit-kit": "已融合进 dsh-engagement",
     "dsh-cyber-range": "已融合进 dsh-engagement",
-    "dsh-sec-tools": "已融合进 dsh-engagement"
+    "dsh-sec-tools": "已融合进 dsh-engagement",
+    "dsh-earn-radar": "已归档（2026-12-17）：已被 dsh-opportunity-pipeline 替换（与 dsh-freelance-radar 合并）",
+    "dsh-passbook": "已归档（2026-12-17）：身份能力已重构进 dsh-identity-loop",
+    "dsh-identity-ops": "已归档（2026-12-17）：身份能力已重构进 dsh-identity-loop",
+    "dsh-vault-meta": "已归档（2026-12-17）：身份能力已重构进 dsh-identity-loop",
+    "manor": "已归档（2026-12-17）：爱丽丝庄园退役；官方同进程 subagent 取代成员宿主（仓库 dsh-manor）",
+    "dsh-agent-cluster": "已归档（2026-12-17）：随爱丽丝庄园退役；成员通信由官方会话/子代理原语取代",
+    "dsh-agent-sister": "已归档（2026-12-17）：爱丽丝庄园退役后保留为历史，公开目录不再收录",
+    "computer-use": "已归档（2026-12-17）：2026-12-15 已由官方 Computer use 取代并从 web 配置卸载",
+    "dsh-agent-webops": "已归档（2026-12-17）：2026-12-15 已由官方 Computer use 取代并从 web 配置卸载",
+    "dsh-panel": "已归档（2026-12-17）：2026-11-07 主人裁定退场，由 Electron 工作台接替"
   },
   "exclude": {
     "dsh-agent-teams": "第三方插件（@nanmicoder）的 fork，不属自研生态清单",
