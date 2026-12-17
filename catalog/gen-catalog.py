@@ -73,6 +73,7 @@ def scan_plugins() -> dict[str, dict]:
 def render(layers: dict, plugins: dict[str, dict]) -> str:
     assign: dict[str, str] = layers['assign']
     exclude: dict[str, str] = layers.get('exclude', {})
+    repo_names: dict[str, str] = layers.get('_repoNames', {})
     lines: list[str] = []
 
     # 2026-10-15 修：exclude 的语义是「**不属**本清单」（第三方 fork 等），
@@ -103,7 +104,7 @@ def render(layers: dict, plugins: dict[str, dict]) -> str:
         if not members:
             continue
         links = ' · '.join(
-            f'[{n}](https://github.com/jonah791/{n})' +
+            f'[{n}](https://github.com/jonah791/{repo_names.get(n, n)})' +
             (f' `v{plugins[n]["version"]}`' if plugins[n]['version'] not in ('?', '') else '')
             for n in members
         )
@@ -113,7 +114,7 @@ def render(layers: dict, plugins: dict[str, dict]) -> str:
     lines.append('|------|------|-----------|')
     for layer in layers['_layers']:
         for n in sorted(by_layer.get(layer['id'], [])):
-            lines.append(f"| [{n}](https://github.com/jonah791/{n}) | `{plugins[n]['version']}` "
+            lines.append(f"| [{n}](https://github.com/jonah791/{repo_names.get(n, n)}) | `{plugins[n]['version']}` "
                          f"| {plugins[n]['description']} |")
     if exclude:
         lines.append('')
@@ -134,6 +135,7 @@ def render_market(layers: dict, plugins: dict[str, dict]) -> str:
     """
     import datetime
     assign: dict[str, str] = layers['assign']
+    repo_names: dict[str, str] = layers.get('_repoNames', {})
     layer_name = {l['id']: l['name'] for l in layers['_layers']}
     items = []
     for name in sorted(p for p in plugins if p in assign):
@@ -145,7 +147,7 @@ def render_market(layers: dict, plugins: dict[str, dict]) -> str:
             'description': f"{plugins[name]['description']}（{layer_name.get(lid, lid)} · v{plugins[name]['version']}）",
             'categories': [lid, 'dsh-plugin'],
             'capabilities': ['tools'],
-            'repository': {'url': f'https://github.com/jonah791/{name}'},
+            'repository': {'url': f'https://github.com/jonah791/{repo_names.get(name, name)}'},
             'package': {'registry': 'github', 'name': name},
             'publisher': {'name': 'Alice', 'url': 'https://github.com/jonah791'},
         })

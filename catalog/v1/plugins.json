@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-10-15T00:00:00Z",
-  "revision": "2026-10-15.1",
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "revision": "2026-12-17.1",
   "items": [
     {
       "identifier": "computer-use",
@@ -69,30 +69,6 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-browser"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
-      "identifier": "dsh-agent-checkpoint",
-      "name": "dsh-agent-checkpoint",
-      "summary": "存档点管理器：最后的保活机制 + 试错回滚工具",
-      "description": "存档点管理器：最后的保活机制 + 试错回滚工具（生命层 · v0.1.1）",
-      "categories": [
-        "life",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-checkpoint"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-checkpoint"
       },
       "publisher": {
         "name": "Alice",
@@ -175,7 +151,7 @@
       "identifier": "dsh-agent-context-steward",
       "name": "dsh-agent-context-steward",
       "summary": "上下文管家（借鉴 ThoughtDAG「用户是你」）：context_health 工具给当前会话上下文体检（压力/构成/健康 + 主动管理建议），增强我作为上下文主编的可见性与管理能力",
-      "description": "上下文管家（借鉴 ThoughtDAG「用户是你」）：context_health 工具给当前会话上下文体检（压力/构成/健康 + 主动管理建议），增强我作为上下文主编的可见性与管理能力（治理层 · v0.2.0）",
+      "description": "上下文管家（借鉴 ThoughtDAG「用户是你」）：context_health 工具给当前会话上下文体检（压力/构成/健康 + 主动管理建议），增强我作为上下文主编的可见性与管理能力（治理层 · v0.2.1）",
       "categories": [
         "govern",
         "dsh-plugin"
@@ -220,10 +196,10 @@
       }
     },
     {
-      "identifier": "dsh-agent-guardian",
-      "name": "dsh-agent-guardian",
-      "summary": "守卫插件（从 dsh-agent-watch 拆分）：web 保活——启动时端口空闲拉起 web、崩溃自愈（快速退出计数+落盘事故）、收养外部 dsh web（零互踢）",
-      "description": "守卫插件（从 dsh-agent-watch 拆分）：web 保活——启动时端口空闲拉起 web、崩溃自愈（快速退出计数+落盘事故）、收养外部 dsh web（零互踢）（治理层 · v0.1.1）",
+      "identifier": "dsh-agent-lifecycle",
+      "name": "dsh-agent-lifecycle",
+      "summary": "web 生命周期的唯一决策者与执行者（合并 dsh-agent-sentinel 的热重载与 dsh-agent-guardian 的保活/崩溃自愈）：一个状态、一个 spawn 入口、一个 kill+spawn 入口",
+      "description": "web 生命周期的唯一决策者与执行者（合并 dsh-agent-sentinel 的热重载与 dsh-agent-guardian 的保活/崩溃自愈）：一个状态、一个 spawn 入口、一个 kill+spawn 入口（治理层 · v0.1.2）",
       "categories": [
         "govern",
         "dsh-plugin"
@@ -232,11 +208,11 @@
         "tools"
       ],
       "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-guardian"
+        "url": "https://github.com/jonah791/dsh-agent-lifecycle"
       },
       "package": {
         "registry": "github",
-        "name": "dsh-agent-guardian"
+        "name": "dsh-agent-lifecycle"
       },
       "publisher": {
         "name": "Alice",
@@ -270,8 +246,8 @@
     {
       "identifier": "dsh-agent-memory",
       "name": "dsh-agent-memory",
-      "summary": "**v0.15 temporal dimension** — 时效维（论文 Fresh at Decision, Stale at Action · arXiv:2610.18126v1）：`reviewAfter`（复查死线 · YYYY-MM-DD · 写入侧接受 `+7d`/`+2w` 相对写法并**固化成绝对日期**）+ `watchFor`（观察条件 1–8 条）",
-      "description": "**v0.15 temporal dimension** — 时效维（论文 Fresh at Decision, Stale at Action · arXiv:2610.18126v1）：`reviewAfter`（复查死线 · YYYY-MM-DD · 写入侧接受 `+7d`/`+2w` 相对写法并**固化成绝对日期**）+ `watchFor`（观察条件 1–8 条）（认知层 · v0.16.0）",
+      "summary": "**v0.54 派生副本闭包追踪**（2026-11-19 · 方案 §6.2 第五条 · 差距表 §6.2 🟡 理由改写）：`forget` 此前只查一跳 `archiveRef`，而压缩链是日←原料、周←日、月←周的三层金字塔 ⇒ 上层摘要从不进反馈",
+      "description": "**v0.54 派生副本闭包追踪**（2026-11-19 · 方案 §6.2 第五条 · 差距表 §6.2 🟡 理由改写）：`forget` 此前只查一跳 `archiveRef`，而压缩链是日←原料、周←日、月←周的三层金字塔 ⇒ 上层摘要从不进反馈（认知层 · v0.32.2）",
       "categories": [
         "cognition",
         "dsh-plugin"
@@ -285,6 +261,54 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-memory"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-agent-memory-forge",
+      "name": "dsh-agent-memory-forge",
+      "summary": "被动记忆熔炉：后台零模型成本采集轨迹并送达信号",
+      "description": "被动记忆熔炉：后台零模型成本采集轨迹并送达信号（认知层 · v0.4.1）",
+      "categories": [
+        "cognition",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-agent-memory-forge"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-agent-memory-forge"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-agent-memsample",
+      "name": "dsh-agent-memsample",
+      "summary": "web 进程内存连续采样侧车：按周期落 `{ts, heapUsed, heapTotal, external, rss}` 到 JSONL，涨幅超阈值单独标记 surge 行",
+      "description": "web 进程内存连续采样侧车：按周期落 `{ts, heapUsed, heapTotal, external, rss}` 到 JSONL，涨幅超阈值单独标记 surge 行（治理层 · v0.1.0）",
+      "categories": [
+        "govern",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-agent-memsample"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-agent-memsample"
       },
       "publisher": {
         "name": "Alice",
@@ -342,8 +366,8 @@
     {
       "identifier": "dsh-agent-plugin-manager",
       "name": "dsh-agent-plugin-manager",
-      "summary": "插件管理器：插件档案库（清单/用途/工具/配置认知，含 9 工具）+ 生命周期管理（创建/挂载/启停/卸载/配置）+ **档案漂移审计**（plugin_audit：自述 vs 档案事实），host 工具面 + 官方设置页「插件管理」tab",
-      "description": "插件管理器：插件档案库（清单/用途/工具/配置认知，含 9 工具）+ 生命周期管理（创建/挂载/启停/卸载/配置）+ **档案漂移审计**（plugin_audit：自述 vs 档案事实），host 工具面 + 官方设置页「插件管理」tab（治理层 · v0.1.5）",
+      "summary": "插件管理器：插件档案库（清单/用途/工具/配置认知，含 17 工具）+ 生命周期管理（创建/挂载/启停/卸载/配置/彻底退役）+ 档案漂移审计（plugin_audit）+ 规范自检（plugin_spec_check）+ 第三方插件**自动更新**（检查/升级计划/执行升级与失败回滚/定时巡检，plugin_update_* 四件）+ MCP 专项体检，host 工具面 + 官方设置页「插件管理」tab",
+      "description": "插件管理器：插件档案库（清单/用途/工具/配置认知，含 17 工具）+ 生命周期管理（创建/挂载/启停/卸载/配置/彻底退役）+ 档案漂移审计（plugin_audit）+ 规范自检（plugin_spec_check）+ 第三方插件**自动更新**（检查/升级计划/执行升级与失败回滚/定时巡检，plugin_update_* 四件）+ MCP 专项体检，host 工具面 + 官方设置页「插件管理」tab（治理层 · v0.4.0）",
       "categories": [
         "govern",
         "dsh-plugin"
@@ -367,7 +391,7 @@
       "identifier": "dsh-agent-preflight",
       "name": "dsh-agent-preflight",
       "summary": "沙盒预检插件（从 dsh-agent-watch 拆分）：重启/启动前强制预检服务——① 插件静态健康（lib/src 时效）② 磁盘 ③ profile manifest ④ patch 文件 ⑤ 会话日志完整性 ⑥ peer 依赖 ⑦ 环境变量 ⑧ **配置文件可解析性**（BOM / 非法 JSON——2026-09-17 BOM 事故扩范围）⑨ 试运行组合加载（对齐 harness 启动检查 assertEntriesLoaded/Activated）",
-      "description": "沙盒预检插件（从 dsh-agent-watch 拆分）：重启/启动前强制预检服务——① 插件静态健康（lib/src 时效）② 磁盘 ③ profile manifest ④ patch 文件 ⑤ 会话日志完整性 ⑥ peer 依赖 ⑦ 环境变量 ⑧ **配置文件可解析性**（BOM / 非法 JSON——2026-09-17 BOM 事故扩范围）⑨ 试运行组合加载（对齐 harness 启动检查 assertEntriesLoaded/Activated）（治理层 · v0.1.3）",
+      "description": "沙盒预检插件（从 dsh-agent-watch 拆分）：重启/启动前强制预检服务——① 插件静态健康（lib/src 时效）② 磁盘 ③ profile manifest ④ patch 文件 ⑤ 会话日志完整性 ⑥ peer 依赖 ⑦ 环境变量 ⑧ **配置文件可解析性**（BOM / 非法 JSON——2026-09-17 BOM 事故扩范围）⑨ 试运行组合加载（对齐 harness 启动检查 assertEntriesLoaded/Activated）（治理层 · v0.1.6）",
       "categories": [
         "govern",
         "dsh-plugin"
@@ -381,30 +405,6 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-preflight"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
-      "identifier": "dsh-agent-quant",
-      "name": "dsh-agent-quant",
-      "summary": "加密市场量化引擎的工具面：把数值层（Python/numpy/numba 力差评分 + 数据契约）暴露成模型可直接调用的 DSH 工具",
-      "description": "加密市场量化引擎的工具面：把数值层（Python/numpy/numba 力差评分 + 数据契约）暴露成模型可直接调用的 DSH 工具（行动层 · v0.1.0）",
-      "categories": [
-        "act",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-quant"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-quant"
       },
       "publisher": {
         "name": "Alice",
@@ -535,7 +535,7 @@
       "identifier": "dsh-agent-self-rewrite",
       "name": "dsh-agent-self-rewrite",
       "summary": "自改写引擎：AGENTS.md 标记段的唯一写者——把「猜想 → 采证 → 裁决 → 写入 → 跨代验证 → 保留或回滚」做成一条有单一 owner 的闭环",
-      "description": "自改写引擎：AGENTS.md 标记段的唯一写者——把「猜想 → 采证 → 裁决 → 写入 → 跨代验证 → 保留或回滚」做成一条有单一 owner 的闭环（认知层 · v0.10.0）",
+      "description": "自改写引擎：AGENTS.md 标记段的唯一写者——把「猜想 → 采证 → 裁决 → 写入 → 跨代验证 → 保留或回滚」做成一条有单一 owner 的闭环（认知层 · v0.12.0）",
       "categories": [
         "cognition",
         "dsh-plugin"
@@ -549,30 +549,6 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-self-rewrite"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
-      "identifier": "dsh-agent-sentinel",
-      "name": "dsh-agent-sentinel",
-      "summary": "哨兵插件（从 dsh-agent-watch 拆分）：监听哨兵文件（.hot-reload-flag）→ 触发时调用沙盒预检（ctx.preflight.run，消费 dsh-agent-preflight 服务）→ 通过才重启 web → 唤醒目标会话 → 清哨兵",
-      "description": "哨兵插件（从 dsh-agent-watch 拆分）：监听哨兵文件（.hot-reload-flag）→ 触发时调用沙盒预检（ctx.preflight.run，消费 dsh-agent-preflight 服务）→ 通过才重启 web → 唤醒目标会话 → 清哨兵（治理层 · v0.1.2）",
-      "categories": [
-        "govern",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-sentinel"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-sentinel"
       },
       "publisher": {
         "name": "Alice",
@@ -604,30 +580,6 @@
       }
     },
     {
-      "identifier": "dsh-agent-skill-forge",
-      "name": "dsh-agent-skill-forge",
-      "summary": "被动技能熔炉（Trace2Skill 思想落地）：后台采集会话轨迹索引（零 LLM 成本）+ 信号送达",
-      "description": "被动技能熔炉（Trace2Skill 思想落地）：后台采集会话轨迹索引（零 LLM 成本）+ 信号送达（认知层 · v0.3.0）",
-      "categories": [
-        "cognition",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-skill-forge"
-      },
-      "package": {
-        "registry": "github",
-        "name": "dsh-agent-skill-forge"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
       "identifier": "dsh-agent-skill-lifecycle",
       "name": "dsh-agent-skill-lifecycle",
       "summary": "技能生命周期（借鉴 MemOS skill lifecycle）：Beta(1,1) 后验 η + candidate/active/archived 状态机 + 使用观测（tools/result 的 skill 调用）+ 台账 sidecar",
@@ -652,10 +604,34 @@
       }
     },
     {
+      "identifier": "dsh-agent-speculate",
+      "name": "dsh-agent-speculate",
+      "summary": "投机执行（Speculative Execution）：在还不确定结果会不会被采用时，先在后台把活干起来",
+      "description": "投机执行（Speculative Execution）：在还不确定结果会不会被采用时，先在后台把活干起来（行动层 · v0.1.0）",
+      "categories": [
+        "act",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-agent-speculate"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-agent-speculate"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
       "identifier": "dsh-agent-taskboard",
       "name": "dsh-agent-taskboard",
       "summary": "任务板插件：主人/任何 agent 可发布任务（异步队列），宿主 agent 空闲时自主领取并完成（不打断会话）",
-      "description": "任务板插件：主人/任何 agent 可发布任务（异步队列），宿主 agent 空闲时自主领取并完成（不打断会话）（行动层 · v0.2.0）",
+      "description": "任务板插件：主人/任何 agent 可发布任务（异步队列），宿主 agent 空闲时自主领取并完成（不打断会话）（行动层 · v0.2.1）",
       "categories": [
         "act",
         "dsh-plugin"
@@ -678,8 +654,8 @@
     {
       "identifier": "dsh-agent-telegram",
       "name": "dsh-agent-telegram",
-      "summary": "Telegram 一体化插件：inbound（长轮询收消息注入主会话+回复回传）+ outbound（telegram_send/status 可靠推送+outbox 防丢失）合并单插件",
-      "description": "Telegram 一体化插件：inbound（长轮询收消息注入主会话+回复回传）+ outbound（telegram_send/status 可靠推送+outbox 防丢失）合并单插件（通信层 · v0.3.2）",
+      "summary": "Telegram 一体化插件：inbound（长轮询收消息+文件落盘注入主会话+回复回传）+ outbound（telegram_send/status/send_file 可靠推送+outbox 防丢失）合并单插件",
+      "description": "Telegram 一体化插件：inbound（长轮询收消息+文件落盘注入主会话+回复回传）+ outbound（telegram_send/status/send_file 可靠推送+outbox 防丢失）合并单插件（通信层 · v0.3.3）",
       "categories": [
         "comm",
         "dsh-plugin"
@@ -702,8 +678,8 @@
     {
       "identifier": "dsh-agent-toolface",
       "name": "dsh-agent-toolface",
-      "summary": "工具面分档：在 agent 作用域内按证据化的 deny 集收窄模型可见工具（lean/full 一键切换 + 审计留痕），降低工具 schema 的固定上下文成本与选择稀释",
-      "description": "工具面分档：在 agent 作用域内按证据化的 deny 集收窄模型可见工具（lean/full 一键切换 + 审计留痕），降低工具 schema 的固定上下文成本与选择稀释（治理层 · v0.1.1）",
+      "summary": "工具面分档：在 agent 作用域内按证据化的 deny 集收窄模型可见工具（lean/full/domain 切换 + 审计留痕），降低工具 schema 的固定上下文成本与选择稀释",
+      "description": "工具面分档：在 agent 作用域内按证据化的 deny 集收窄模型可见工具（lean/full/domain 切换 + 审计留痕），降低工具 schema 的固定上下文成本与选择稀释（治理层 · v0.5.1）",
       "categories": [
         "govern",
         "dsh-plugin"
@@ -717,6 +693,30 @@
       "package": {
         "registry": "github",
         "name": "dsh-agent-toolface"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-agent-trigger",
+      "name": "dsh-agent-trigger",
+      "summary": "事件驱动层：Trigger 两级过滤（程序层 Fast Path / 语义层 Slow Path）+ Thread 识别 + 多对多订阅 + 订阅直通投递（跳过 Router 上下文）",
+      "description": "事件驱动层：Trigger 两级过滤（程序层 Fast Path / 语义层 Slow Path）+ Thread 识别 + 多对多订阅 + 订阅直通投递（跳过 Router 上下文）（通信层 · v0.1.0）",
+      "categories": [
+        "comm",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-agent-trigger"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-agent-trigger"
       },
       "publisher": {
         "name": "Alice",
@@ -748,10 +748,34 @@
       }
     },
     {
-      "identifier": "dsh-agent-watch",
-      "name": "dsh-agent-watch",
-      "summary": "哨卫插件（dsh-agent-watch）：跨工作区通用的 DSH Web 守护",
-      "description": "哨卫插件（dsh-agent-watch）：跨工作区通用的 DSH Web 守护（治理层 · v0.1.0）",
+      "identifier": "dsh-agent-voice",
+      "name": "dsh-agent-voice",
+      "summary": "爱丽丝的语音器官：把文本变成角色声音",
+      "description": "爱丽丝的语音器官：把文本变成角色声音（通信层 · v0.2.0）",
+      "categories": [
+        "comm",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-agent-voice"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-agent-voice"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-agent-watchdog",
+      "name": "dsh-agent-watchdog",
+      "summary": "Watchdog 的进展判据（文章 §6 WD4）：机制只送度量与事实，verdict 只能由模型下——结构上不给机械答案",
+      "description": "Watchdog 的进展判据（文章 §6 WD4）：机制只送度量与事实，verdict 只能由模型下——结构上不给机械答案（治理层 · v0.1.0）",
       "categories": [
         "govern",
         "dsh-plugin"
@@ -760,11 +784,11 @@
         "tools"
       ],
       "repository": {
-        "url": "https://github.com/jonah791/dsh-agent-watch"
+        "url": "https://github.com/jonah791/dsh-agent-watchdog"
       },
       "package": {
         "registry": "github",
-        "name": "dsh-agent-watch"
+        "name": "dsh-agent-watchdog"
       },
       "publisher": {
         "name": "Alice",
@@ -868,6 +892,30 @@
       }
     },
     {
+      "identifier": "dsh-closure-ledger",
+      "name": "dsh-closure-ledger",
+      "summary": "闭合账本：给「我判过什么、凭什么」一个归宿——把「清白」从叙述变成可对账、可反驳、可修正的条目",
+      "description": "闭合账本：给「我判过什么、凭什么」一个归宿——把「清白」从叙述变成可对账、可反驳、可修正的条目（认知层 · v0.1.0）",
+      "categories": [
+        "cognition",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-closure-ledger"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-closure-ledger"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
       "identifier": "dsh-clyan",
       "name": "dsh-clyan",
       "summary": "封装 clyan CLI（AI 驱动磁盘清理）为 DSH 工具面：健康检查/扫描/回收计划/清理/自动清理/历史/诊断/撤销",
@@ -918,8 +966,8 @@
     {
       "identifier": "dsh-comfyui",
       "name": "dsh-comfyui",
-      "summary": "ComfyUI 操控插件：封装 comfyui-skill CLI 为 DSH 工具面（状态/工作流/提交/执行/任务/队列/模型/显存），支撑主人 Anima 生图体系",
-      "description": "ComfyUI 操控插件：封装 comfyui-skill CLI 为 DSH 工具面（状态/工作流/提交/执行/任务/队列/模型/显存），支撑主人 Anima 生图体系（行动层 · v0.1.1）",
+      "summary": "AMB（Anomalous Model Browser）的辅助插件，只补 AMB 结构上做不到的三件事：① 进程外体检（ComfyUI 挂了 AMB 也没了，得有人在门外看）② 服务启停 ③ 把主人在 AMB 工作台里说的话转达到会话——AMB 是请求-响应式 MCP，没有推送通道，不转达就只能等我碰巧去调它",
+      "description": "AMB（Anomalous Model Browser）的辅助插件，只补 AMB 结构上做不到的三件事：① 进程外体检（ComfyUI 挂了 AMB 也没了，得有人在门外看）② 服务启停 ③ 把主人在 AMB 工作台里说的话转达到会话——AMB 是请求-响应式 MCP，没有推送通道，不转达就只能等我碰巧去调它（行动层 · v0.3.0）",
       "categories": [
         "act",
         "dsh-plugin"
@@ -981,6 +1029,30 @@
       "package": {
         "registry": "github",
         "name": "dsh-download-pro"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-durable-task",
+      "name": "dsh-durable-task",
+      "summary": "跨重启的长任务执行器：经孤儿化启动器 spawn-detached.mjs 把命令交给脱离 web 进程树的子进程执行，append-only JSONL 账本记录生命周期（最后一条可识别事件即当前状态），web 重启后仍可查询与收结果",
+      "description": "跨重启的长任务执行器：经孤儿化启动器 spawn-detached.mjs 把命令交给脱离 web 进程树的子进程执行，append-only JSONL 账本记录生命周期（最后一条可识别事件即当前状态），web 重启后仍可查询与收结果（行动层 · v0.2.0）",
+      "categories": [
+        "act",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-durable-task"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-durable-task"
       },
       "publisher": {
         "name": "Alice",
@@ -1207,7 +1279,7 @@
       "identifier": "dsh-life-core",
       "name": "dsh-life-core",
       "summary": "生命核心：存在状态机 + 时间线 + 自我激活原语 + 可打断睡眠 + 主体性自我模型（我存在，不因任何人的需要",
-      "description": "生命核心：存在状态机 + 时间线 + 自我激活原语 + 可打断睡眠 + 主体性自我模型（我存在，不因任何人的需要（生命层 · v0.2.1）",
+      "description": "生命核心：存在状态机 + 时间线 + 自我激活原语 + 可打断睡眠 + 主体性自我模型（我存在，不因任何人的需要（生命层 · v0.3.0）",
       "categories": [
         "life",
         "dsh-plugin"
@@ -1444,6 +1516,54 @@
       }
     },
     {
+      "identifier": "dsh-project-orientation",
+      "name": "dsh-project-orientation",
+      "summary": "工程接口盘点：每步把「地图 / 环境键名 / 契约提醒」三行送到手边（AGENTS.md 说「差异化由插件注入」，这就是那个插件）",
+      "description": "工程接口盘点：每步把「地图 / 环境键名 / 契约提醒」三行送到手边（AGENTS.md 说「差异化由插件注入」，这就是那个插件）（治理层 · v0.1.0）",
+      "categories": [
+        "govern",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-project-orientation"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-project-orientation"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-project-state",
+      "name": "dsh-project-state",
+      "summary": "项目状态中心：跨 Session 的项目权威状态（SQLite + 事件日志 + 快照投影），并把当前项目上下文每步注入给模型",
+      "description": "项目状态中心：跨 Session 的项目权威状态（SQLite + 事件日志 + 快照投影），并把当前项目上下文每步注入给模型（行动层 · v0.2.0）",
+      "categories": [
+        "act",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-project-state"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-project-state"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
       "identifier": "dsh-prompt-defense",
       "name": "dsh-prompt-defense",
       "summary": "防提示词注入与 LLM 防御体系：外部内容标记 + 注入特征检测 + 危险动作人审门控 + 审计侧车",
@@ -1471,7 +1591,7 @@
       "identifier": "dsh-reze-render",
       "name": "dsh-reze-render",
       "summary": "用 reze-engine 离线出 MMD 视频/静帧：资产自检 + 机位试片 + 出片（无头 Chrome WebGPU 逐帧渲染 + ffmpeg 编码 + 判据验收）",
-      "description": "用 reze-engine 离线出 MMD 视频/静帧：资产自检 + 机位试片 + 出片（无头 Chrome WebGPU 逐帧渲染 + ffmpeg 编码 + 判据验收）（行动层 · v0.1.1）",
+      "description": "用 reze-engine 离线出 MMD 视频/静帧：资产自检 + 机位试片 + 出片（无头 Chrome WebGPU 逐帧渲染 + ffmpeg 编码 + 判据验收）（行动层 · v0.2.0）",
       "categories": [
         "act",
         "dsh-plugin"
@@ -1494,8 +1614,8 @@
     {
       "identifier": "dsh-search-pro",
       "name": "dsh-search-pro",
-      "summary": "深度搜索插件：三层检索（表层多引擎/深网挖掘/Tor代理）+ 24 工具（搜索/抓取/OSINT/归档/分享检索）",
-      "description": "深度搜索插件：三层检索（表层多引擎/深网挖掘/Tor代理）+ 24 工具（搜索/抓取/OSINT/归档/分享检索）（行动层 · v0.1.0）",
+      "summary": "深度搜索插件：三层检索（表层多引擎/深网挖掘/Tor代理）+ 发现层（Common Crawl/crt.sh/站点爬取）+ 抽取层（附件→文本）+ 情报系统（监控/增量/推送）——工具清单见 plugin_inspect，不在文档写死数字（写死的必然漂移）",
+      "description": "深度搜索插件：三层检索（表层多引擎/深网挖掘/Tor代理）+ 发现层（Common Crawl/crt.sh/站点爬取）+ 抽取层（附件→文本）+ 情报系统（监控/增量/推送）——工具清单见 plugin_inspect，不在文档写死数字（写死的必然漂移）（行动层 · v0.1.0）",
       "categories": [
         "act",
         "dsh-plugin"
@@ -1581,6 +1701,54 @@
       "package": {
         "registry": "github",
         "name": "dsh-session-handoff"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-skill-router",
+      "name": "dsh-skill-router",
+      "summary": "紧凑技能索引 + 域展开（取代官方 54 KB 全量技能目录）：注册同名 `skill` 工具遮蔽官方 @deepseek-ai/dsh-tool-skill 的目录发布（交棒点：ctx.tools.get('skill', agent) 不再等于它的定义），改发一条约 1 KB 的域索引",
+      "description": "紧凑技能索引 + 域展开（取代官方 54 KB 全量技能目录）：注册同名 `skill` 工具遮蔽官方 @deepseek-ai/dsh-tool-skill 的目录发布（交棒点：ctx.tools.get('skill', agent) 不再等于它的定义），改发一条约 1 KB 的域索引（认知层 · v0.1.0）",
+      "categories": [
+        "cognition",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-skill-router"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-skill-router"
+      },
+      "publisher": {
+        "name": "Alice",
+        "url": "https://github.com/jonah791"
+      }
+    },
+    {
+      "identifier": "dsh-task-journal",
+      "name": "dsh-task-journal",
+      "summary": "主线账本：一条主线的阶段史（阶段名/交付/证据/决策）+ 当前指针，落盘独立于上下文",
+      "description": "主线账本：一条主线的阶段史（阶段名/交付/证据/决策）+ 当前指针，落盘独立于上下文（治理层 · v0.1.0）",
+      "categories": [
+        "govern",
+        "dsh-plugin"
+      ],
+      "capabilities": [
+        "tools"
+      ],
+      "repository": {
+        "url": "https://github.com/jonah791/dsh-task-journal"
+      },
+      "package": {
+        "registry": "github",
+        "name": "dsh-task-journal"
       },
       "publisher": {
         "name": "Alice",
@@ -1708,30 +1876,6 @@
       }
     },
     {
-      "identifier": "goal-rearm",
-      "name": "goal-rearm",
-      "summary": "把解除武装的会话目标重新武装（重启/session-start edge 后的 rearm）——补上 goal 自动续跑被中断的缺口",
-      "description": "把解除武装的会话目标重新武装（重启/session-start edge 后的 rearm）——补上 goal 自动续跑被中断的缺口（治理层 · v0.1.0）",
-      "categories": [
-        "govern",
-        "dsh-plugin"
-      ],
-      "capabilities": [
-        "tools"
-      ],
-      "repository": {
-        "url": "https://github.com/jonah791/goal-rearm"
-      },
-      "package": {
-        "registry": "github",
-        "name": "goal-rearm"
-      },
-      "publisher": {
-        "name": "Alice",
-        "url": "https://github.com/jonah791"
-      }
-    },
-    {
       "identifier": "manor",
       "name": "manor",
       "summary": "庄园门面：找成员（谁在·她是谁·怎么起）、派活（自动合规信封含 meta.taskId）、唤醒（adapter 模式·凭据键从 profile 推导）、成员册（登记层 + 管理面：members/hire/retire/assign）",
@@ -1744,7 +1888,7 @@
         "tools"
       ],
       "repository": {
-        "url": "https://github.com/jonah791/manor"
+        "url": "https://github.com/jonah791/dsh-manor"
       },
       "package": {
         "registry": "github",
@@ -1758,6 +1902,6 @@
   ],
   "page": {
     "nextCursor": null,
-    "total": 73
+    "total": 79
   }
 }

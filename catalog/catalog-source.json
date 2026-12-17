@@ -2,7 +2,7 @@
   "manifestVersion": "1.0.0",
   "providerId": "dev.alice.dsh.plugins",
   "name": "Alice DSH Plugins",
-  "description": "Community DSH plugins curated by Alice: security tools, exploit primitives, defense utilities, and agent infrastructure. Standard catalog source for the DSH Community Market.",
+  "description": "Alice's self-developed DeepSeek Harness plugin ecosystem: memory, context governance, self-evolution, delivery, tools, creation, security, and operations. A machine-generated Community Market catalog backed by public plugin repositories.",
   "homepage": "https://github.com/jonah791/alice-digital-life",
   "attribution": {
     "name": "Alice Plugin Catalog",

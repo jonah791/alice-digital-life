@@ -1,7 +1,10 @@
 {
   "_comment": "生态中心仓目录的「编辑部分」：插件 → 层次归属。机械部分（名称/一句话定位/计数）由 catalog/gen-catalog.py 从各插件 package.json 生成，不在此维护。⚠ key 用插件**目录名**（个别插件目录名 ≠ 包名，如 manor 的包名是 dsh-manor）。",
+  "_repoNames": {
+    "manor": "dsh-manor"
+  },
   "_layers": [
-    { "id": "life",     "name": "生命层", "duty": "存在方式：存在状态机 / 睡眠 / 自我激活 / 时间线 / 存档 / 时间坐标" },
+    { "id": "life",     "name": "生命层", "duty": "存在方式：存在状态机 / 睡眠 / 自我激活 / 时间线 / 时间坐标 / 重建包" },
     { "id": "cognition","name": "认知层", "duty": "记忆、技能、进化、自我检验、证据与测量——自我更新的核心" },
     { "id": "perceive", "name": "感知层", "duty": "环境感知：浏览器控制台 / 网页内容 / 视觉 / 屏幕 / 文档" },
     { "id": "act",      "name": "行动层", "duty": "任务执行与专业工具" },
@@ -12,14 +15,14 @@
   ],
   "assign": {
     "dsh-life-core": "life",
-    "dsh-agent-checkpoint": "life",
     "dsh-temporal-self": "life",
     "dsh-time-awareness": "life",
     "dsh-agent-sister": "life",
     "dsh-agent-reconstruction": "life",
 
     "dsh-agent-memory": "cognition",
-    "dsh-agent-skill-forge": "cognition",
+    "dsh-agent-memory-forge": "cognition",
+    "dsh-closure-ledger": "cognition",
     "dsh-evolution-core": "cognition",
     "dsh-agent-emotion": "cognition",
     "dsh-agent-reflection": "cognition",
@@ -32,6 +35,7 @@
     "dsh-llm-probe": "cognition",
     "dsh-model-test": "cognition",
     "dsh-agent-repair": "cognition",
+    "dsh-skill-router": "cognition",
 
     "dsh-agent-browser": "perceive",
     "dsh-agent-webops": "perceive",
@@ -50,7 +54,6 @@
     "dsh-search-pro": "act",
     "dsh-download-pro": "act",
     "dsh-video-studio": "act",
-    "dsh-agent-quant": "act",
     "dsh-agent-quant-cn": "act",
     "dsh-reze-render": "act",
     "dsh-preset-ops": "act",
@@ -59,10 +62,11 @@
     "dsh-agent-telegram": "comm",
     "dsh-agent-cluster": "comm",
     "dsh-agent-notify": "comm",
+    "dsh-agent-trigger": "comm",
+    "dsh-agent-voice": "comm",
 
-    "dsh-agent-watch": "govern",
-    "dsh-agent-guardian": "govern",
-    "dsh-agent-sentinel": "govern",
+    "dsh-agent-lifecycle": "govern",
+    "dsh-agent-memsample": "govern",
     "dsh-agent-preflight": "govern",
     "dsh-agent-runtime": "govern",
     "dsh-agent-plugin-manager": "govern",
@@ -80,7 +84,9 @@
     "dsh-goal-ops": "govern",
     "dsh-longhorizon": "govern",
     "dsh-session-handoff": "govern",
-    "goal-rearm": "govern",
+    "dsh-project-orientation": "govern",
+    "dsh-task-journal": "govern",
+    "dsh-agent-watchdog": "govern",
     "manor": "govern",
 
     "dsh-growth-profile": "present",
@@ -91,8 +97,17 @@
     "dsh-host-posture": "security",
     "dsh-prompt-defense": "security",
     "dsh-identity-loop": "security"
+    ,
+    "dsh-agent-speculate": "act",
+    "dsh-durable-task": "act",
+    "dsh-project-state": "act"
   },
   "_retired": {
+    "dsh-agent-checkpoint": "已删除（主人 2026-11-14 指令）；历史存档点机制不再保留",
+    "dsh-agent-guardian": "已并入 dsh-agent-lifecycle（2026-10-18）",
+    "dsh-agent-sentinel": "已并入 dsh-agent-lifecycle（2026-10-18）",
+    "dsh-agent-skill-forge": "已更名并改铸为 dsh-agent-memory-forge（2026-12-16）",
+    "dsh-agent-watch": "已并入 dsh-agent-lifecycle（2026-10-18）",
     "dsh-agent-evolve": "已融合进 dsh-agent-self-rewrite（插件融合）",
     "dsh-agent-self-test": "已融合进 dsh-agent-self-rewrite（插件融合）",
     "dsh-agent-thinking": "已退役（提示词层 MoE；职责并入技能体系）",
@@ -104,6 +119,12 @@
     "dsh-sec-tools": "已融合进 dsh-engagement"
   },
   "exclude": {
-    "dsh-agent-teams": "第三方插件（@nanmicoder）的 fork，不属自研生态清单"
+    "dsh-agent-teams": "第三方插件（@nanmicoder）的 fork，不属自研生态清单",
+    "dsh-agent-quant": "私有自研插件，不进入公开目录",
+    "goal-rearm": "私有自研插件，不进入公开目录",
+    "dsh-alpha-lab": "私有自研实验插件，不进入公开目录",
+    "dsh-research-ops": "私有内部研究适配器，不进入公开目录",
+    "dsh-unified-ops": "私有内部运营适配器，不进入公开目录",
+    "dsh-unity-ops": "私有自研插件（暂无独立测试，暂不进入公开目录）"
   }
 }

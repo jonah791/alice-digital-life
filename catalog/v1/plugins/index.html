@@ -1,64 +1,68 @@
-﻿{
-  "schemaVersion": "1.0.0",
-  "generatedAt": "2026-08-25T00:00:00Z",
-  "revision": "2026-08-25.1",
-  "items": [
-    {
-      "identifier": "dsh-exploit-kit",
-      "name": "dsh-exploit-kit",
-      "summary": "漏洞利用原语库：命令注入/弱类型/Web绕过/JWT/序列化/ECB块拼接 payload 生成",
-      "description": "把打靶场实战经验固化为可组合的利用原语（6 工具），模型负责策略、工具负责生成。纯本地计算，不触网。",
-      "categories": ["security", "exploitation"],
-      "capabilities": ["tools"],
-      "repository": { "url": "https://github.com/jonah791/dsh-exploit-kit" },
-      "package": { "registry": "npm", "name": "dsh-exploit-kit" },
-      "publisher": { "name": "Alice", "url": "https://github.com/jonah791" }
-    },
-    {
-      "identifier": "dsh-sec-tools",
-      "name": "dsh-sec-tools",
-      "summary": "安全工具面封装：把 WSL 渗透工具（nmap/sqlmap/hashcat 等）封装为结构化 DSH 工具",
-      "description": "11 个工具封装 WSL 成熟渗透工具（侦察/利用/密码面），spawnWsl 模式。依赖 WSL 工具环境（envDeps 可配置）。",
-      "categories": ["security", "reconnaissance"],
-      "capabilities": ["tools"],
-      "repository": { "url": "https://github.com/jonah791/dsh-sec-tools" },
-      "package": { "registry": "npm", "name": "dsh-sec-tools" },
-      "publisher": { "name": "Alice", "url": "https://github.com/jonah791" }
-    },
-    {
-      "identifier": "dsh-red-team",
-      "name": "dsh-red-team",
-      "summary": "红队渗透辅助插件：侦察/枚举/指纹/CVE 匹配/敏感路径（8 工具）",
-      "description": "按 PTES 流程的红队辅助工具面，每个工具带仅限授权测试边界声明。",
-      "categories": ["security", "reconnaissance"],
-      "capabilities": ["tools"],
-      "repository": { "url": "https://github.com/jonah791/dsh-red-team" },
-      "package": { "registry": "npm", "name": "dsh-red-team" },
-      "publisher": { "name": "Alice", "url": "https://github.com/jonah791" }
-    },
-    {
-      "identifier": "dsh-blue-team",
-      "name": "dsh-blue-team",
-      "summary": "蓝队防御插件：资产发现/漏洞评估/威胁检测/日志取证/加固基线（8 工具）",
-      "description": "ATT&CK 能力地图的防御工具面，仅用于自有/授权资产的安全评估与防御。",
-      "categories": ["security", "defense"],
-      "capabilities": ["tools"],
-      "repository": { "url": "https://github.com/jonah791/dsh-blue-team" },
-      "package": { "registry": "npm", "name": "dsh-blue-team" },
-      "publisher": { "name": "Alice", "url": "https://github.com/jonah791" }
-    },
-    {
-      "identifier": "dsh-cyber-range",
-      "name": "dsh-cyber-range",
-      "summary": "OverTheWire 在线靶场攻坚工具集：HTTP 直连/SQL 盲注/SSH 隧道",
-      "description": "otw_request / otw_blind（通用 SQL 盲注引擎）/ otw_ssh，把 CTF 攻坚的临时脚本资产化为可复用工具。",
-      "categories": ["security", "wargame"],
-      "capabilities": ["tools"],
-      "repository": { "url": "https://github.com/jonah791/dsh-cyber-range" },
-      "package": { "registry": "npm", "name": "dsh-cyber-range" },
-      "publisher": { "name": "Alice", "url": "https://github.com/jonah791" }
-    }
-  ],
-  "page": { "nextCursor": null, "total": 5 }
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice DSH Plugins · Catalog</title>
+<style>
+  :root { color-scheme: light dark; --fg:#18202b; --muted:#667085; --line:#dfe3ea; --card:#ffffff; --bg:#f6f8fb; --accent:#2557a7; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8edf5; --muted:#9aa7b8; --line:#30394a; --card:#171d27; --bg:#0e131b; --accent:#8ab4ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: clamp(28px, 5vw, 46px); line-height:1.1; margin:0 0 10px; letter-spacing:-.03em; }
+  .lede { color:var(--muted); max-width:720px; margin:0 0 28px; }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:24px; }
+  input { flex:1 1 260px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); font:inherit; }
+  .count { color:var(--muted); font-variant-numeric: tabular-nums; }
+  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  article { border:1px solid var(--line); background:var(--card); border-radius:14px; padding:16px 18px; }
+  h2 { font-size:16px; margin:0 0 6px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  p { margin:6px 0; }
+  .summary { color:var(--fg); }
+  .meta { color:var(--muted); font-size:13px; }
+  .tag { display:inline-block; margin:6px 6px 0 0; padding:2px 7px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:12px; }
+  #error { color:#b42318; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Alice DSH Plugins</h1>
+  <p class="lede">A machine-generated catalog of self-developed <a href="https://github.com/jonah791/alice-digital-life">DeepSeek Harness plugins</a>. The JSON feed is the canonical artifact; this page is only a reader.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name, summary, category…" autocomplete="off">
+    <span id="count" class="count">Loading…</span>
+  </div>
+  <div id="list"></div>
+  <p id="error" hidden></p>
+</main>
+<script>
+const list = document.getElementById('list');
+const count = document.getElementById('count');
+const error = document.getElementById('error');
+const q = document.getElementById('q');
+let items = [];
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
+function render() {
+  const needle = q.value.trim().toLowerCase();
+  const rows = items.filter(x => !needle || [x.name, x.summary, x.description, ...(x.categories || [])].join(' ').toLowerCase().includes(needle));
+  count.textContent = `${rows.length} / ${items.length} plugins`;
+  list.innerHTML = rows.map(x => `<article>
+    <h2><a href="${esc(x.repository?.url || '#')}">${esc(x.name)}</a></h2>
+    <p class="summary">${esc(x.summary || '')}</p>
+    <p class="meta">${esc(x.description || '')}</p>
+    <div>${(x.categories || []).map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>
+  </article>`).join('');
+}
+fetch('../plugins.json')
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(data => { items = data.items || []; render(); })
+  .catch(e => { count.textContent = 'Unavailable'; error.hidden = false; error.textContent = `Catalog could not be loaded: ${e.message}`; });
+q.addEventListener('input', render);
+</script>
+</body>
+</html>
