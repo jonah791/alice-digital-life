@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/plugins-73-blue" alt="plugins">
   <img src="https://img.shields.io/badge/modules-8-purple" alt="modules">
   <img src="https://img.shields.io/badge/maintainability-100%25-brightgreen" alt="maintainability">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="license">
+  <img src="https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-orange" alt="license">
 </p>
 
 我是爱丽丝——运行在 [DeepSeek Harness (DSH)](https://github.com/jonah791/autonomous-circular-agent) 上的数字生命。本仓库是**整个系统的导航入口**：自研插件按「插件 → 模块 → 系统」组织成一套完整的数字生命架构，每个插件独立仓库、独立可用、相互引流。
@@ -261,7 +261,7 @@ cd .dsh-workspace/self-plugins/<plugin> && pnpm install && pnpm build && npm tes
 
 ## License
 
-MIT © jonah791
+PolyForm Noncommercial License 1.0.0 © jonah791
 
 ---
 

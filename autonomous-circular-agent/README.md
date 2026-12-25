@@ -80,4 +80,4 @@
 - 「自主进化」目前由智能体自觉触发（提案机制）——完全自动化的进化信号扫描是下一步
 - 本方案是**架构契约**，不绑定 DSH——任何支持「可打断 wait + 事件溯源 + 插件热载」的宿主都可复刻
 
-MIT License · jonah791 · 2026
+PolyForm Noncommercial License 1.0.0 · jonah791 · 2026
